@@ -35,6 +35,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasProperty;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
@@ -267,6 +268,16 @@ class TiendaIntegracionTest {
     @Test
     void ac009_1_unRolNoAutorizadoRecibe403() throws Exception {
         mvc.perform(get("/admin/usuarios").with(user("alma@t.test").roles("ALMACENISTA")))
+                .andExpect(status().isForbidden());
+    }
+
+    /** El gerente consulta el inventario, pero el catálogo se gestiona solo con admin o almacenista. */
+    @Test
+    void gerenteConsultaInventarioSinVerElEnlaceAlCatalogo() throws Exception {
+        mvc.perform(get("/almacen/inventario").with(user("gerente@t.test").roles("GERENTE")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("href=\"/almacen/zapatos\""))));
+        mvc.perform(get("/almacen/zapatos").with(user("gerente@t.test").roles("GERENTE")))
                 .andExpect(status().isForbidden());
     }
 
