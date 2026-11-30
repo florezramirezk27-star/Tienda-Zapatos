@@ -42,7 +42,7 @@
               <svg th:replace="~{fragments/iconos :: icono('user', 'icon-sm')}"></svg> Usuarios
             </a>
           </li>
-          <li sec:authorize="hasAnyRole('ADMINISTRADOR','ALMACENISTA')">
+          <li sec:authorize="hasAnyRole('ADMINISTRADOR','GERENTE','ALMACENISTA')">
             <a class="dropdown-item" th:href="@{/almacen/zapatos}">
               <svg th:replace="~{fragments/iconos :: icono('shoe', 'icon-sm')}"></svg> Zapatos
             </a>
@@ -149,7 +149,7 @@
         <a th:href="@{/admin/usuarios}" sec:authorize="hasRole('ADMINISTRADOR')">
           <svg th:replace="~{fragments/iconos :: icono('user', 'icon-sm')}"></svg> Usuarios
         </a>
-        <a th:href="@{/almacen/zapatos}" sec:authorize="hasAnyRole('ADMINISTRADOR','ALMACENISTA')">
+        <a th:href="@{/almacen/zapatos}" sec:authorize="hasAnyRole('ADMINISTRADOR','GERENTE','ALMACENISTA')">
           <svg th:replace="~{fragments/iconos :: icono('shoe', 'icon-sm')}"></svg> Zapatos
         </a>
         <a th:href="@{/almacen/inventario}" sec:authorize="hasAnyRole('ADMINISTRADOR','GERENTE','ALMACENISTA')">

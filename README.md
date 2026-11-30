@@ -8,10 +8,10 @@
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.7-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3-005F0F?logo=thymeleaf&logoColor=white)](https://www.thymeleaf.org/)
-[![Pruebas](https://img.shields.io/badge/pruebas-82%20en%20verde-2EA44F)](#pruebas)
+[![Pruebas](https://img.shields.io/badge/pruebas-83%20en%20verde-2EA44F)](#pruebas)
 [![Estado](https://img.shields.io/badge/estado-v1.0%20%C2%B7%20release%20pendiente-F2C744)](#estado-del-proyecto)
 
-[Repositorio](https://github.com/florezramirezk27-star/Tienda-Zapatos) · [Especificación](specs/001-tienda-zapatos/spec.md) · [Trazabilidad](docs/trazabilidad.md)
+[Demo en vivo](https://tienda-zapatos-mvqq.onrender.com/) · [Repositorio](https://github.com/florezramirezk27-star/Tienda-Zapatos) · [Especificación](specs/001-tienda-zapatos/spec.md) · [Trazabilidad](docs/trazabilidad.md)
 
 <img src="src/main/resources/static/img/hero.jpg" alt="STEP Calzado" width="820">
 
@@ -23,7 +23,7 @@
 
 **Tienda de Zapatos (STEP Calzado)** es una aplicación web MVC desarrollada con **Spring Boot 3.5.7 y Java 21** para una tienda pequeña de calzado. Centraliza el catálogo, el inventario por talla, el carrito, los pedidos web y presenciales, los estados del pedido, las facturas en PDF y el reporte de ventas.
 
-El proyecto se construyó como trabajo académico de la **UTS** aplicando **Scrum + SDD (Spec-Driven Development)**: 13 historias de usuario, 38 requisitos funcionales, 46 criterios de aceptación, 6 requisitos no funcionales y 82 pruebas automatizadas distribuidas en tres sprints.
+El proyecto se construyó como trabajo académico de la **UTS** aplicando **Scrum + SDD (Spec-Driven Development)**: 13 historias de usuario, 38 requisitos funcionales, 46 criterios de aceptación, 6 requisitos no funcionales y 83 pruebas automatizadas distribuidas en tres sprints.
 
 > **Idea central:** que ningún par de zapatos se venda sin existir en el inventario. Todo pedido queda registrado, descuenta stock por talla, lo gestiona el rol correspondiente y se respalda con una factura en PDF.
 
@@ -36,7 +36,7 @@ El proyecto se construyó como trabajo académico de la **UTS** aplicando **Scru
 | **Visitante** | Explorar el catálogo, buscar y filtrar por marca, categoría, talla o precio; registrarse como cliente. |
 | **Cliente** | Iniciar sesión, armar su carrito, confirmar pedidos, consultar su historial y descargar sus facturas. |
 | **Administrador** | Gestionar usuarios y roles, catálogo, inventario y consultar pedidos. |
-| **Gerente** | Consultar pedidos e inventario y generar el reporte de ventas en PDF. |
+| **Gerente** | Consultar catálogo (solo lectura), pedidos e inventario y generar el reporte de ventas en PDF. |
 | **Vendedor** | Registrar ventas presenciales, confirmar, entregar o cancelar pedidos y descargar facturas. |
 | **Almacenista** | Gestionar el catálogo y el inventario, y despachar pedidos confirmados. |
 
@@ -49,6 +49,32 @@ El proyecto se construyó como trabajo académico de la **UTS** aplicando **Scru
 - **Seguridad por rol:** Spring Security con cinco roles, BCrypt, CSRF y respuestas 403 para accesos no autorizados.
 - **Experiencia responsive:** Thymeleaf + Bootstrap 5 + CSS propio, usable desde computador y celular sin instalar nada.
 - **Diseño cuidado:** identidad visual STEP con tipografías Fraunces + DM Sans, catálogo con imágenes y selector de talla.
+
+## Vistas del sistema
+
+Capturas reales de la interfaz con los datos de demostración.
+
+### Tienda
+
+| Inicio | Catálogo |
+|---|---|
+| ![Página de inicio de STEP Calzado](docs/screenshots/01-inicio.jpg) | ![Catálogo con filtros y tarjetas de productos](docs/screenshots/02-catalogo.jpg) |
+
+| Detalle de zapato | Iniciar sesión |
+|---|---|
+| ![Detalle con selector de talla y stock](docs/screenshots/03-detalle-zapato.jpg) | ![Formulario de acceso por rol](docs/screenshots/04-login.jpg) |
+
+### Gestión
+
+| Zapatos · gerente (solo lectura) | Inventario por talla |
+|---|---|
+| ![Catálogo interno en modo consulta para el gerente](docs/screenshots/05-gerente-zapatos.jpg) | ![Stock por talla y últimos movimientos](docs/screenshots/06-gerente-inventario.jpg) |
+
+| Reporte de ventas | Usuarios · administrador | Carrito · cliente |
+|---|---|---|
+| ![Reporte de ventas del gerente](docs/screenshots/07-gerente-reportes.jpg) | ![Gestión de usuarios y roles](docs/screenshots/08-admin-usuarios.jpg) | ![Carrito de compras del cliente](docs/screenshots/09-cliente-carrito.jpg) |
+
+> Las imágenes muestran el mismo código que se despliega en [Render](https://tienda-zapatos-mvqq.onrender.com/); solo cambian los datos de la base.
 
 ## Stack tecnológico
 
@@ -158,7 +184,7 @@ Además se cargan 14 zapatos de ejemplo. En producción usa `TIENDA_DATOS_DEMO=f
 mvn test
 ```
 
-La suite tiene **82 pruebas** y se ejecuta contra **H2 en memoria en modo PostgreSQL**, por lo que no necesita un servidor PostgreSQL ni toca la base real.
+La suite tiene **83 pruebas** y se ejecuta contra **H2 en memoria en modo PostgreSQL**, por lo que no necesita un servidor PostgreSQL ni toca la base real.
 
 - **46/46 criterios de aceptación** tienen al menos una prueba automática.
 - Se verifican reglas de negocio, seguridad por rol, CSRF, concurrencia del stock y generación de PDF.
@@ -253,7 +279,7 @@ El flujo es **`controller → model → repository`**. Siguiendo el ADR-002 **no
 | Historias de usuario | 13/13 implementadas |
 | Requisitos funcionales | 38/38 cubiertos |
 | Criterios de aceptación con prueba | 46/46 |
-| Suite de pruebas | 82 pruebas en verde |
+| Suite de pruebas | 83 pruebas en verde |
 | Esquema PostgreSQL | Validado con `ddl-auto=validate` en PostgreSQL 16.15 (25 nov 2026) |
 | Release v1.0 | Pendiente de aprobación del Product Owner |
 | NFR-ZAP-001 (catálogo < 2 s con 100 zapatos) | Medición formal pendiente |
