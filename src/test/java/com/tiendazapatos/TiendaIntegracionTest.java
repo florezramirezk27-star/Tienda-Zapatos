@@ -271,13 +271,21 @@ class TiendaIntegracionTest {
                 .andExpect(status().isForbidden());
     }
 
-    /** El gerente consulta el inventario, pero el catálogo se gestiona solo con admin o almacenista. */
+    /** El gerente consulta catálogo e inventario, pero solo admin y almacenista pueden modificarlos. */
     @Test
-    void gerenteConsultaInventarioSinVerElEnlaceAlCatalogo() throws Exception {
+    void gerenteConsultaElCatalogoPeroNoLoModifica() throws Exception {
+        zapatoConStock("Zapato visible", 40, 1);
         mvc.perform(get("/almacen/inventario").with(user("gerente@t.test").roles("GERENTE")))
                 .andExpect(status().isOk())
-                .andExpect(content().string(not(containsString("href=\"/almacen/zapatos\""))));
+                .andExpect(content().string(containsString("href=\"/almacen/zapatos\"")));
         mvc.perform(get("/almacen/zapatos").with(user("gerente@t.test").roles("GERENTE")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("Nuevo zapato"))))
+                .andExpect(content().string(not(containsString("/editar"))))
+                .andExpect(content().string(containsString("Solo consulta")));
+        mvc.perform(get("/almacen/zapatos/nuevo").with(user("gerente@t.test").roles("GERENTE")))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/almacen/zapatos").with(csrf()).with(user("gerente@t.test").roles("GERENTE")))
                 .andExpect(status().isForbidden());
     }
 

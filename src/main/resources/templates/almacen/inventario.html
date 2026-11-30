@@ -14,9 +14,9 @@
         <h1>Inventario por talla</h1>
         <p>Consulta el stock de cada talla y registra entradas o ajustes.</p>
       </div>
-      <!-- El gerente consulta inventario y reportes, no gestiona el catálogo (matriz de permisos) -->
+      <!-- El gerente puede consultar el catálogo, pero no modificarlo -->
       <a class="btn btn-outline" th:href="@{/almacen/zapatos}"
-         sec:authorize="hasAnyRole('ADMINISTRADOR','ALMACENISTA')">
+         sec:authorize="hasAnyRole('ADMINISTRADOR','GERENTE','ALMACENISTA')">
         <svg th:replace="~{fragments/iconos :: icono('shoe', 'icon')}"></svg>
         Ver zapatos
       </a>

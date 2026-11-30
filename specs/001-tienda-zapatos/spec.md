@@ -62,7 +62,7 @@ El trabajo se ejecuta en tres sprints de una semana, del 17 de noviembre al 4 de
 | Rol | Descripción | Permisos principales |
 |---|---|---|
 | Administrador | Controla usuarios y roles | Gestionar usuarios, catálogo, inventario y consultar pedidos |
-| Gerente | Analiza las ventas | Consultar pedidos e inventario y generar el reporte de ventas |
+| Gerente | Analiza las ventas | Consultar catálogo (solo lectura), pedidos e inventario y generar el reporte de ventas |
 | Vendedor | Atiende el punto de venta | Registrar ventas presenciales, confirmar/entregar pedidos y descargar facturas |
 | Almacenista | Administra bodega y catálogo | Gestionar catálogo e inventario y enviar pedidos confirmados |
 | Cliente | Compra en línea | Catálogo, carrito, pedido, historial y facturas propias |

@@ -36,7 +36,7 @@ El proyecto se construyó como trabajo académico de la **UTS** aplicando **Scru
 | **Visitante** | Explorar el catálogo, buscar y filtrar por marca, categoría, talla o precio; registrarse como cliente. |
 | **Cliente** | Iniciar sesión, armar su carrito, confirmar pedidos, consultar su historial y descargar sus facturas. |
 | **Administrador** | Gestionar usuarios y roles, catálogo, inventario y consultar pedidos. |
-| **Gerente** | Consultar pedidos e inventario y generar el reporte de ventas en PDF. |
+| **Gerente** | Consultar catálogo (solo lectura), pedidos e inventario y generar el reporte de ventas en PDF. |
 | **Vendedor** | Registrar ventas presenciales, confirmar, entregar o cancelar pedidos y descargar facturas. |
 | **Almacenista** | Gestionar el catálogo y el inventario, y despachar pedidos confirmados. |
 

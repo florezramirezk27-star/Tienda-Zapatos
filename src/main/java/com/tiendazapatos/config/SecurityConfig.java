@@ -49,7 +49,8 @@ public class SecurityConfig {
                         "/fonts/**", "/vendor/**", "/favicon.ico").permitAll()
                 // HU-03: gestión de usuarios y roles
                 .requestMatchers("/admin/**").hasRole("ADMINISTRADOR")
-                // HU-04: catálogo de zapatos
+                // HU-04: el gerente puede consultar el catálogo; solo admin y almacenista lo modifican
+                .requestMatchers(HttpMethod.GET, "/almacen/zapatos").hasAnyRole("ADMINISTRADOR", "GERENTE", "ALMACENISTA")
                 .requestMatchers("/almacen/zapatos/**").hasAnyRole("ADMINISTRADOR", "ALMACENISTA")
                 // HU-06: inventario (solo el almacenista lo modifica)
                 .requestMatchers(HttpMethod.GET, "/almacen/inventario").hasAnyRole("ADMINISTRADOR", "GERENTE", "ALMACENISTA")
