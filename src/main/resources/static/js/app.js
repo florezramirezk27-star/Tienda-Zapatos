@@ -53,6 +53,24 @@
     });
   }
 
+  /* ---------- Mostrar u ocultar contraseña ---------- */
+  $$('[data-password-toggle]').forEach(function (boton) {
+    const input = $(boton.getAttribute('data-password-toggle'));
+    const icono = $('use', boton);
+    if (!input || !icono) return;
+
+    boton.addEventListener('click', function () {
+      const visible = input.type === 'password';
+      input.type = visible ? 'text' : 'password';
+      icono.setAttribute('href', visible ? '#eye-off' : '#eye');
+      const etiqueta = visible ? 'Ocultar contraseña' : 'Mostrar contraseña';
+      boton.setAttribute('aria-label', etiqueta);
+      boton.setAttribute('aria-pressed', String(visible));
+      boton.title = etiqueta;
+      input.focus();
+    });
+  });
+
   /* ---------- Enlaces internos suaves ---------- */
   if (!reduceMotion) {
     $$('a[href^="#"]').forEach(function (anchor) {

@@ -219,6 +219,15 @@ class TiendaIntegracionTest {
         assertThat(encoder.matches("abcdefg1", u.getPassword())).isTrue();
     }
 
+    @Test
+    void registroMuestraBotonParaVerLaContrasena() throws Exception {
+        mvc.perform(get("/registro"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("data-password-toggle=\"#password\"")))
+                .andExpect(content().string(containsString("Mostrar contraseña")))
+                .andExpect(content().string(containsString("#eye")));
+    }
+
     // ---------- HU-03: usuarios y roles ----------
 
     @Test
